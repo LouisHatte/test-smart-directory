@@ -1,4 +1,4 @@
-.PHONY: install test coverage
+.PHONY: install test coverage view-coverage
 
 install:
 	@forge install \
@@ -8,3 +8,5 @@ install:
 test:; @forge test -vv
 
 coverage:; @forge coverage
+
+view-coverage:; @forge coverage --report lcov && genhtml lcov.info --output-directory stats && open stats/index.html

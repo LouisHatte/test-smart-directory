@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.17;
 
-import {Script} from "forge-std/Script.sol";
+import {Script} from "@forge-std/Script.sol";
+
+import {ISmartDirectoryLib} from "../src/interfaces/ISmartDirectoryLib.sol";
 
 contract HelperConfig is Script {
     struct Config {
@@ -13,16 +15,16 @@ contract HelperConfig is Script {
 
     Config public activeConfig;
 
-    constructor() {
-        activeConfig = getAnvilConfig();
+    constructor(ISmartDirectoryLib.AdminCode adminCode) {
+        activeConfig = getAnvilConfig(adminCode);
     }
 
-    function getAnvilConfig() private pure returns (Config memory) {
+    function getAnvilConfig(ISmartDirectoryLib.AdminCode adminCode) private pure returns (Config memory) {
         return Config({
             parent1: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266,
             parent2: 0x70997970C51812dc3A010C7d01b50e0d17dc79C8,
             contractUri: "https://www.google.com",
-            adminCode: 1
+            adminCode: uint8(adminCode)
         });
     }
 }
